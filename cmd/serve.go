@@ -1,7 +1,7 @@
 package cmd
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/akerl/stock-exporter/config"
 	"github.com/akerl/stock-exporter/fetcher"
@@ -12,7 +12,7 @@ import (
 
 func serveRunner(_ *cobra.Command, args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("no config file provided")
+		return errors.New("no config file provided")
 	}
 	configPath := args[0]
 

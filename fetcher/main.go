@@ -1,3 +1,4 @@
+// Package fetcher pull stock data
 package fetcher
 
 import (
@@ -75,6 +76,7 @@ func (f *Fetcher) fetchMetric(symbol string) (metrics.Metric, error) {
 		f.client = f.newClient()
 	}
 
+	//revive:disable-next-line:unclosed-http-body
 	res, _, err := f.client.Quote(context.Background()).Symbol(symbol).Execute()
 	if err != nil {
 		return metrics.Metric{}, err
@@ -86,6 +88,7 @@ func (f *Fetcher) fetchMetric(symbol string) (metrics.Metric, error) {
 		Tags: map[string]string{
 			"symbol": symbol,
 		},
+		//revive:disable-next-line:add-constant
 		Value: strconv.FormatFloat(float64(*res.C), 'f', 2, 32),
 	}
 	return m, nil

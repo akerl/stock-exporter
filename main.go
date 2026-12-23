@@ -1,3 +1,4 @@
+// stock-exporter captures stock data as Prometheus metrics
 package main
 
 import (
