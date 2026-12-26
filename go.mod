@@ -3,11 +3,11 @@ module github.com/akerl/stock-exporter
 go 1.24.2
 
 require (
-	github.com/Finnhub-Stock-API/finnhub-go/v2 v2.0.19
-	github.com/akerl/metrics v0.0.4
+	github.com/Finnhub-Stock-API/finnhub-go/v2 v2.0.25
+	github.com/akerl/metrics v0.0.7
 	github.com/akerl/timber/v2 v2.0.1
 	github.com/ghodss/yaml v1.0.0
-	github.com/spf13/cobra v1.10.1
+	github.com/spf13/cobra v1.10.2
 )
 
 require (
